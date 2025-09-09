@@ -1,25 +1,61 @@
-# Task Manager API
+# Task Manager API v2.0
 
-A comprehensive task management API built with Node.js, Express, and advanced API development techniques including REST APIs, GraphQL (both code-first and schema-first approaches), WebSockets for real-time communication, and API versioning.
+A comprehensive task management API built with Node.js, Express, TypeScript, and advanced API development techniques including REST APIs, GraphQL with subscriptions, WebSockets for real-time communication, TypeORM with PostgreSQL, and API versioning.
 
 ## 🚀 Features
 
+### Core API Features
 - **REST API** with proper HTTP methods and status codes
-- **GraphQL API** with both code-first and schema-first implementations
+- **GraphQL API** with advanced features (subscriptions, complex queries, mutations)
 - **Real-time WebSocket** communication using Socket.IO
+- **GraphQL Subscriptions** for real-time updates
 - **API Versioning** with URL-based and header-based approaches
+
+### Advanced GraphQL Features
+- **Subscriptions** for real-time task updates
+- **Complex Queries** with filtering, sorting, and pagination
+- **Custom Scalars** (Date, JSON)
+- **DataLoader** for N+1 query optimization
+- **Advanced Resolvers** with proper error handling
+- **Type-safe Schema** with TypeScript
+
+### Database & ORM
+- **TypeORM** with PostgreSQL integration
+- **Database Migrations** for schema management
+- **Entity Relationships** with proper associations
+- **Query Optimization** with indexes and DataLoaders
+
+### Security & Authentication
 - **JWT Authentication** with secure password hashing
-- **Input Validation** using express-validator
-- **Database Integration** with Sequelize ORM and SQLite
-- **Pagination and Filtering** for task listings
+- **Role-based Access Control** (User/Admin roles)
+- **Input Validation** using class-validator
 - **CORS Support** for cross-origin requests
+
+### Development Features
+- **TypeScript** for type safety
+- **Hot Reload** with nodemon
+- **Comprehensive Logging** with Morgan
+- **Environment Configuration** with dotenv
 
 ## 📋 Prerequisites
 
-- Node.js (v14 or higher)
+- Node.js (v16 or higher)
+- PostgreSQL (v12 or higher)
 - npm or yarn
 
 ## 🛠️ Installation
+
+### Quick Setup
+```bash
+# Clone the repository
+git clone <repository-url>
+cd task-manager
+
+# Run the setup script
+node setup.js
+```
+
+### Manual Setup
 
 1. Clone the repository:
 ```bash
@@ -34,18 +70,39 @@ npm install
 
 3. Create environment file:
 ```bash
-cp .env.example .env
+cp env.example .env
 ```
 
 4. Configure environment variables in `.env`:
 ```env
+# Server Configuration
 PORT=4000
-JWT_SECRET=your-super-secret-jwt-key
+NODE_ENV=development
+CORS_ORIGIN=*
+
+# Database Configuration (PostgreSQL)
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=your_password_here
+DB_NAME=task_manager
+
+# JWT Configuration
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
 JWT_EXPIRES_IN=24h
-DATABASE_STORAGE=./database.sqlite
 ```
 
-5. Start the server:
+5. Create PostgreSQL database:
+```bash
+createdb task_manager
+```
+
+6. Run database migrations:
+```bash
+npm run migration:run
+```
+
+7. Start the server:
 ```bash
 # Development mode
 npm run dev
@@ -77,8 +134,8 @@ The server will start on `http://localhost:4000`
 
 ### GraphQL Endpoints
 
-- **Code-first GraphQL**: `http://localhost:4000/graphql/code-first`
-- **Schema-first GraphQL**: `http://localhost:4000/graphql/schema-first`
+- **GraphQL Playground**: `http://localhost:4000/graphql`
+- **WebSocket Subscriptions**: `ws://localhost:4000/graphql`
 
 ### WebSocket
 
